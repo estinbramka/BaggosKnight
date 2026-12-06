@@ -93,7 +93,14 @@ body {
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 <link rel="manifest" href="index.manifest.json">
-
+<script>
+  window.enterGameFullscreen = function () {
+    const target = document.getElementById("canvas") || document.documentElement;
+    if (!document.fullscreenElement && target && target.requestFullscreen) {
+      Promise.resolve(target.requestFullscreen({ navigationUI: "hide" })).catch(function () {});
+    }
+  };
+</script>
 	</head>
 	<body>
 		<canvas id="canvas">
